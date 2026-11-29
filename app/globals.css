@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Tokens from docs/DESIGN.md. Components use these, never literal colours. */
+:root {
+  --soil: #2b2118;
+  --soil-muted: #6a5c4f;
+  --field: #f6f4ef;
+  --surface: #ffffff;
+  --line: #ddd5c9;
+  --rain: #1f6f8b;
+  --on-rain: #ffffff;
+  --crop: #3f7d3a;
+  --drought: #a05819;
+  --flood: #3d4fa8;
+  --danger: #a8322d;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --soil: #f1ebe3;
+    --soil-muted: #b3a698;
+    --field: #17130f;
+    --surface: #221c16;
+    --line: #3a3128;
+    --rain: #5cb8d6;
+    --on-rain: #17130f;
+    --crop: #7fc27a;
+    --drought: #e3a25e;
+    --flood: #8f9df0;
+    --danger: #f08a84;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-soil: var(--soil);
+  --color-soil-muted: var(--soil-muted);
+  --color-field: var(--field);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-rain: var(--rain);
+  --color-on-rain: var(--on-rain);
+  --color-crop: var(--crop);
+  --color-drought: var(--drought);
+  --color-flood: var(--flood);
+  --color-danger: var(--danger);
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-body: var(--font-atkinson), system-ui, sans-serif;
+  --radius-control: 6px;
+  --radius-card: 10px;
+}
+
+body {
+  background: var(--field);
+  color: var(--soil);
+  font-family: var(--font-body);
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--rain);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
