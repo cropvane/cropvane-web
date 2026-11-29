@@ -25,11 +25,11 @@ Earth and sky, not the usual fintech blue or the cream-and-terracotta look. Ever
 | `--line` | `#ddd5c9` | `#3a3128` | Borders, gauge scale |
 | `--rain` | `#1f6f8b` | `#5cb8d6` | Primary actions, the gauge fill, links |
 | `--crop` | `#3f7d3a` | `#7fc27a` | Positive states: covered, paid, confirmed |
-| `--drought` | `#b5651d` | `#e3a25e` | Drought trigger line, warnings |
+| `--drought` | `#a05819` | `#e3a25e` | Drought trigger line, warnings |
 | `--flood` | `#3d4fa8` | `#8f9df0` | Flood trigger line |
 | `--danger` | `#a8322d` | `#f08a84` | Errors, failed transactions |
 
-Text and background pairs meet WCAG AA (4.5:1) in both themes; `--soil-muted` is used only at body size or larger.
+Every text colour meets WCAG AA (4.5:1) on both `--field` and `--surface` in both themes; the lowest pair is `--crop` on `--field` in light mode at 4.54:1. Ratios were calculated, not estimated, at M0.
 
 ## Type
 
