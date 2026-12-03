@@ -121,7 +121,7 @@
   "products": {
     "title": "Covers",
     "lead": "Each cover pays from the season's rainfall in one area. Buy before the season starts.",
-    "season": "Season {start} to {end}",
+    "season": "Season {start} to {end}, inclusive",
     "drought": "Pays {payout} of your cover if season rainfall is below {trigger}.",
     "flood": "Pays {payout} of your cover if season rainfall is above {trigger}.",
     "premium": "Costs {premium} of the amount you cover.",
@@ -186,7 +186,7 @@
     "policy": "Policy {id}",
     "covered": "Covered: {amount}. Premium paid: {premium}.",
     "beforeSeason": "The season starts on {date}.",
-    "inSeason": "The season is under way until {date}.",
+    "inSeason": "The season is under way; its last day is {date}.",
     "awaitingIndex": "The season has ended. The oracles report its rainfall soon.",
     "final": "Final season rainfall: {rainfall}.",
     "soFar": "Rainfall so far, from the oracles: {rainfall}.",
