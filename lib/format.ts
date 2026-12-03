@@ -55,3 +55,10 @@ export function formatBps(bps: number): string {
   const rest = String(bps % 100).padStart(2, "0").replace(/0+$/, "");
   return `${String(whole)}${rest ? `.${rest}` : ""}%`;
 }
+
+const DATE = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+/** A Unix time in seconds as a UTC date: `1803859200` -> `"1 Mar 2027"`. */
+export function formatDate(unixSecs: number): string {
+  return DATE.format(new Date(unixSecs * 1000));
+}
