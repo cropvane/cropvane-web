@@ -79,7 +79,8 @@
     },
     "walletRejected": "Your wallet did not sign, so nothing was sent.",
     "network": "The network did not answer. Check your connection and try again.",
-    "unknown": "Something went wrong: {message}"
+    "unknown": "Something went wrong: {message}",
+    "accountNotFound": "This wallet's account does not exist on testnet yet. Fund it with testnet XLM (for example from Friendbot), then try again."
   },
   "nav": {
     "label": "Main",

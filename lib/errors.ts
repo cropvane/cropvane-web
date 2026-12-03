@@ -43,6 +43,7 @@ export function errorMessage(error: unknown): string {
     return table[String(error.code)] ?? messages.errors.unknown.replace("{message}", error.message);
   }
   const text = error instanceof Error ? error.message : String(error);
+  if (/Account not found/.test(text)) return messages.errors.accountNotFound;
   if (/fetch failed|Failed to fetch|NetworkError|ECONNREFUSED|timeout/i.test(text)) return messages.errors.network;
   return messages.errors.unknown.replace("{message}", text);
 }
