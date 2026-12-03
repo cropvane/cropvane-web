@@ -7,7 +7,7 @@ Last updated: 2026-12-03 (M3 web app session)
 ## Status
 
 Current milestone: M3 web app, done on branch `m3-web`, which starts from `m0-bootstrap` (M0 pull request #1 still open). Locally: lint, typecheck, 57 unit tests, the production build, 10 end-to-end tests (phone and desktop) and the JavaScript budget (180 to 185 KB gzip per route) pass.
-On testnet: every read was checked against the deployment. Buying (policy 3), depositing and withdrawing went through `lib/rpc-chain.ts` signed with CLI keys, and a contract refusal came back as its error. A person connected Freighter in Edge, bought a cover and deposited, signing in the wallet (transactions in the M3 pull request). A second wallet is still to check.
+On testnet: every read was checked against the deployment. Buying (policy 3), depositing and withdrawing went through `lib/rpc-chain.ts` signed with CLI keys, and a contract refusal came back as its error. A person connected Freighter in Edge, bought a cover and deposited, signing in the wallet (transactions in the M3 pull request). A second wallet was not checked by a person; that check is a Wave issue (M4).
 
 ## Done in the last session
 
@@ -21,7 +21,7 @@ On testnet: every read was checked against the deployment. Buying (policy 3), de
 
 ## Next step
 
-Repeat the Freighter check with a second wallet (Albedo or xBull): fund it, add the USDC trustline, mint test USDC with the admin key, buy a small cover, deposit, and record the transactions in the M3 pull request. Then M4: Wave issues and the threat model.
+M4: Wave issues (one of them repeats the Freighter check with Albedo or xBull) and the threat model.
 
 ## Open questions
 
