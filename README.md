@@ -6,7 +6,7 @@ The web app for **CropVane**: parametric crop insurance on Stellar. Farmers choo
 
 ## Demo
 
-[Watch the one-minute demo](https://github.com/cropvane/cropvane-web/blob/main/docs/demo/cropvane-demo.mp4) (`docs/demo/cropvane-demo.mp4`): a farmer buys a cover and settles a drought season, a provider deposits, the admin page. It is recorded with the app's in-memory contracts so it runs the same every time; `npm run demo` records it again (needs ffmpeg). The same flows were run on testnet with Freighter: see the transactions in [pull request #2](https://github.com/cropvane/cropvane-web/pull/2).
+`npm run demo` records a one-minute captioned walk-through (a farmer buys a cover and settles a drought season, a provider deposits, the admin page) against the app's in-memory contracts, and writes it to `docs/demo/cropvane-demo.mp4`. It needs ffmpeg. The video is kept out of the repo. The same flows were run on testnet with Freighter: see the transactions in [pull request #2](https://github.com/cropvane/cropvane-web/pull/2).
 
 ## Status
 
@@ -14,7 +14,7 @@ The web app for **CropVane**: parametric crop insurance on Stellar. Farmers choo
 | --- | --- |
 | M0 bootstrap: project, design direction, formatting, home page, CI | done |
 | M3 products, buy flow, policies, pool, admin with wallets | done |
-| M4 demo video, Wave issues | done |
+| M4 demo recording script, Wave issues | done |
 
 What works now, against the testnet deployment:
 
@@ -47,7 +47,7 @@ npm test            # vitest
 npm run build       # production build
 npm run e2e         # Playwright against the in-memory contracts (first: npx playwright install chromium)
 npm run budget -- http://localhost:3000   # first-load JavaScript per route, with `npm start` running
-npm run demo        # re-record docs/demo/cropvane-demo.mp4 (needs ffmpeg)
+npm run demo        # record docs/demo/cropvane-demo.mp4 locally (needs ffmpeg; not committed)
 ```
 
 ## Documents
