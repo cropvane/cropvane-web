@@ -9,9 +9,15 @@ The web app for **CropVane**: parametric crop insurance on Stellar. Farmers choo
 | Milestone | State |
 | --- | --- |
 | M0 bootstrap: project, design direction, formatting, home page, CI | done |
-| M3 products, buy flow, policies, pool, admin with wallets | after the contracts' M1 and the adapter's M2 |
+| M3 products, buy flow, policies, pool, admin with wallets | done |
 
-What works now: the home page explains how a cover works with an example rain gauge, in light and dark themes, at phone and desktop widths. Money, rainfall and percentage formatting is exact (no floating point), and the app refuses any network but testnet. See [`docs/SCREENS.md`](docs/SCREENS.md) for every screen and its milestone, and [`HANDOFF.md`](HANDOFF.md) for the next step.
+What works now, against the testnet deployment:
+
+- **Farmers:** see the covers on sale in plain words (`/products`) and buy one with a live quote (`/products/[id]`). On `/policies` they follow each season on a rain gauge and settle a finished season.
+- **Liquidity providers:** see the pool's size and use, and deposit and withdraw (`/pool`).
+- **Admins:** create products and add or remove oracles (`/admin`).
+
+Wallets connect through Stellar Wallets Kit: Freighter, xBull, Albedo, LOBSTR, Rabet and Hana. Every contract error is shown in plain words. See [`docs/SCREENS.md`](docs/SCREENS.md) and [`HANDOFF.md`](HANDOFF.md).
 
 ## Quick start
 
@@ -25,6 +31,8 @@ cp .env.example .env.local   # testnet defaults; optional
 npm run dev                  # http://localhost:3000
 ```
 
+The contract ids in `.env.example` are the testnet deployment from cropvane-contracts. To try a cover, fund a testnet account with XLM, add a trustline to the test USDC (`USDC:GCIPMBP7MQBGNQF24YYE6454XIBY7LJEWM3UGSD2R5LPJNXLIUART5TR`) and ask a maintainer for test USDC in an issue.
+
 ## Checks
 
 ```bash
@@ -32,6 +40,8 @@ npm run lint        # Next.js ESLint rules, no warnings allowed
 npm run typecheck   # tsc --noEmit
 npm test            # vitest
 npm run build       # production build
+npm run e2e         # Playwright against the in-memory contracts (first: npx playwright install chromium)
+npm run budget -- http://localhost:3000   # first-load JavaScript per route, with `npm start` running
 ```
 
 ## Documents
