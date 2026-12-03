@@ -151,5 +151,30 @@
       "InvalidAmount": "This amount is too small: the premium or the payout would be zero.",
       "InsufficientFreeLiquidity": "The pool cannot back this much cover right now. Try a smaller amount."
     }
+  },
+  "pool": {
+    "title": "Pool",
+    "lead": "The pool backs every cover. Premiums are added to it and payouts are taken from it. Money reserved for active covers stays in until they settle.",
+    "totalAssets": "Total in the pool",
+    "reserved": "Reserved for active covers",
+    "free": "Free to withdraw or back new covers",
+    "utilization": "Reserved share",
+    "yourShares": "Your shares",
+    "yourValue": "Worth now",
+    "connect": "Connect your wallet to deposit or withdraw.",
+    "depositTitle": "Deposit",
+    "depositAmount": "Amount to deposit (USDC)",
+    "depositSubmit": "Deposit {amount}",
+    "depositDone": "Deposited: you received {shares} shares.",
+    "withdrawTitle": "Withdraw",
+    "withdrawAmount": "Amount to withdraw (USDC)",
+    "withdrawHelp": "Converted to shares rounded down, so you get at most this amount.",
+    "withdrawAll": "Withdraw all",
+    "withdrawSubmit": "Withdraw {amount}",
+    "withdrawDone": "Withdrawn: {amount} sent to your wallet.",
+    "invalid": "Enter an amount, like 100 or 12.5.",
+    "lowBalance": "Your USDC balance is {balance}.",
+    "tooMuch": "You can withdraw at most {amount} now.",
+    "balance": "Your USDC balance: {balance}"
   }
 }
