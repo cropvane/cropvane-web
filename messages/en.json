@@ -1,0 +1,39 @@
+{
+  "site": {
+    "name": "CropVane",
+    "description": "Rain cover for smallholder farmers, paid out automatically from a rainfall index on Stellar.",
+    "testnetBanner": "Testnet only. CropVane is being built and tested: no real money moves."
+  },
+  "home": {
+    "title": "Rain cover that pays when the season fails",
+    "lead": "Choose a cover for your area before the season starts. If the season's rainfall falls below the drought line or rises above the flood line, your payout is sent to your wallet automatically. No claim to file, no visit to wait for.",
+    "gaugeCaption": "Example cover: Machakos long rains 2026. Pays 50% of your cover if season rainfall is under 300 mm, and 30% if it is over 900 mm. The gauge shows 412 mm so far.",
+    "gaugeLabel": "Example rain gauge for Machakos long rains 2026",
+    "howTitle": "How a cover works",
+    "steps": [
+      {
+        "title": "Choose your cover",
+        "body": "Pick your area and how much to cover before the season starts. You see the premium and the most it can pay before you sign."
+      },
+      {
+        "title": "Rain is measured for you",
+        "body": "Two independent weather sources record the season's rainfall for your area. Anyone can check their numbers."
+      },
+      {
+        "title": "Payout arrives by itself",
+        "body": "When the season ends, the cover is settled from the agreed rainfall. If it crossed a line, the payout goes straight to your wallet."
+      }
+    ],
+    "basisRisk": "A cover pays from the rainfall measured for your area, not from what happens on your own field. Your crop can suffer without the rain crossing a line, and then the cover does not pay.",
+    "lpTitle": "Fund the pool",
+    "lpBody": "Liquidity providers deposit USDC into the pool that backs every cover. Premiums add to the pool; payouts are taken from it. Deposits not reserved for active covers can be withdrawn at any time.",
+    "buildTitle": "Built in the open",
+    "buildBody": "Contracts, the oracle service and this app are open source.",
+    "buildLink": "See the code on GitHub"
+  },
+  "gauge": {
+    "drought": "Drought line",
+    "flood": "Flood line",
+    "soFar": "So far"
+  }
+}
