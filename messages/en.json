@@ -111,5 +111,45 @@
     "loadFailed": "Could not load this from the network.",
     "retry": "Try again",
     "usdc": "USDC"
+  },
+  "regions": {
+    "KE_MACHAK": "Machakos, Kenya",
+    "KE_KITUI": "Kitui, Kenya",
+    "TZ_DODOMA": "Dodoma, Tanzania"
+  },
+  "products": {
+    "title": "Covers",
+    "lead": "Each cover pays from the season's rainfall in one area. Buy before the season starts.",
+    "season": "Season {start} to {end}",
+    "drought": "Pays {payout} of your cover if season rainfall is below {trigger}.",
+    "flood": "Pays {payout} of your cover if season rainfall is above {trigger}.",
+    "premium": "Costs {premium} of the amount you cover.",
+    "onSale": "On sale until {date}",
+    "inSeason": "Season under way: sales closed",
+    "ended": "Season ended",
+    "choose": "Choose this cover",
+    "empty": "No covers are listed yet."
+  },
+  "buy": {
+    "back": "All covers",
+    "notFound": "This cover does not exist.",
+    "sumInsured": "Amount to cover (USDC)",
+    "sumInsuredHelp": "The most this cover can pay is a share of this amount.",
+    "premium": "You pay now",
+    "maxPayout": "Most it can pay",
+    "ifDrought": "If rainfall is below {trigger}",
+    "ifFlood": "If rainfall is above {trigger}",
+    "balance": "Your USDC balance: {balance}",
+    "lowBalance": "Your balance does not cover the premium.",
+    "invalid": "Enter an amount, like 100 or 12.5.",
+    "submit": "Buy cover for {premium}",
+    "done": "Your cover is bought: policy {id}.",
+    "seePolicies": "See my policies",
+    "closed": "Sales for this cover are closed.",
+    "problems": {
+      "SaleClosed": "Sales for this cover closed when the season started.",
+      "InvalidAmount": "This amount is too small: the premium or the payout would be zero.",
+      "InsufficientFreeLiquidity": "The pool cannot back this much cover right now. Try a smaller amount."
+    }
   }
 }
