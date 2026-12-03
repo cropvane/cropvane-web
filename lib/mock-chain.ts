@@ -1,6 +1,9 @@
 import type { Chain, Signer, TxResult, WriteOptions } from "./chain";
 import { type Policy, type PoolState, type Product, payoutFor, productProblems, quote } from "./cropvane";
 import { ContractError, type ContractName } from "./errors";
+import { MOCK_ACCOUNTS } from "./mock-accounts";
+
+export { MOCK_ACCOUNTS, MOCK_ACCOUNT_NAMES } from "./mock-accounts";
 
 /**
  * The contracts in memory, for the end-to-end build only
@@ -11,21 +14,6 @@ import { ContractError, type ContractName } from "./errors";
 
 const USDC = 10_000_000n;
 const DAY = 86_400;
-
-export const MOCK_ACCOUNTS = {
-  admin: "GCIPMBP7MQBGNQF24YYE6454XIBY7LJEWM3UGSD2R5LPJNXLIUART5TR",
-  farmer: "GBIYCJM4XWPTP4NDUR3V6LVZZYZSQKP37GK36LRSSU7PA3KUMWNSH5FZ",
-  provider: "GD3NCUCHO6GRFXSEH5XBQB4LJTERM3LXOIX3YA6GO73XGKLBWUF7JP4R",
-  oracle: "GA3MV4BIZ5D4RLZPFKOFU2TPK3Y4C7HVTSIBGXP2BV4RPYADJXMOC576",
-} as const;
-
-/** Names shown in the test wallet picker. */
-export const MOCK_ACCOUNT_NAMES: Record<string, string> = {
-  [MOCK_ACCOUNTS.admin]: "Admin",
-  [MOCK_ACCOUNTS.farmer]: "Farmer",
-  [MOCK_ACCOUNTS.provider]: "Liquidity provider",
-  [MOCK_ACCOUNTS.oracle]: "Oracle",
-};
 
 /** The mock's fixed start: 2026-12-01 00:00 UTC. */
 export const MOCK_START = 1_796_083_200;
