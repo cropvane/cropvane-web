@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { formatAmount, formatBps, formatDate, formatRainfall, parseAmount } from "@/lib/format";
+import {
+  formatAmount,
+  formatBps,
+  formatDate,
+  formatRainfall,
+  parseAmount,
+  parseDate,
+  parsePercent,
+  parseRainfall,
+} from "@/lib/format";
 
 describe("formatAmount", () => {
   it("shows at least two decimals with the asset code", () => {
@@ -80,3 +89,21 @@ describe("formatDate", () => {
     expect(formatDate(1_803_859_199)).toBe("28 Feb 2027");
   });
 });
+
+describe("admin form parsing", () => {
+  it("reads millimetres with one decimal into tenths", () => {
+    expect([parseRainfall("300"), parseRainfall(" 300.5 "), parseRainfall("0")]).toEqual([3000, 3005, 0]);
+    expect([parseRainfall("300.55"), parseRainfall("-1"), parseRainfall("")]).toEqual([null, null, null]);
+  });
+
+  it("reads percentages with two decimals into basis points, at most 100%", () => {
+    expect([parsePercent("50"), parsePercent("2.5"), parsePercent("0.01"), parsePercent("100")]).toEqual([5000, 250, 1, 10000]);
+    expect([parsePercent("100.01"), parsePercent("1.234"), parsePercent("x")]).toEqual([null, null, null]);
+  });
+
+  it("reads a calendar date as midnight UTC and refuses impossible dates", () => {
+    expect(parseDate("2027-03-01")).toBe(1_803_859_200);
+    expect([parseDate("2027-02-30"), parseDate("1/3/2027"), parseDate("")]).toEqual([null, null, null]);
+  });
+});
+

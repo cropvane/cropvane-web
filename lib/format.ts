@@ -62,3 +62,24 @@ const DATE = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", 
 export function formatDate(unixSecs: number): string {
   return DATE.format(new Date(unixSecs * 1000));
 }
+
+/** Millimetres typed by a person, at most one decimal, as tenths: `"300.5"` -> `3005`. */
+export function parseRainfall(input: string): number | null {
+  const match = /^(\d{1,6})(?:\.(\d))?$/.exec(input.trim());
+  return match ? Number(match[1]) * 10 + Number(match[2] ?? "0") : null;
+}
+
+/** A percentage typed by a person, at most two decimals, as basis points: `"2.5"` -> `250`. */
+export function parsePercent(input: string): number | null {
+  const match = /^(\d{1,3})(?:\.(\d{1,2}))?$/.exec(input.trim());
+  if (!match) return null;
+  const bps = Number(match[1]) * 100 + Number((match[2] ?? "").padEnd(2, "0"));
+  return bps <= 10_000 ? bps : null;
+}
+
+/** A `YYYY-MM-DD` date as Unix seconds at 00:00 UTC, or null. */
+export function parseDate(input: string): number | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(input)) return null;
+  const ms = Date.parse(`${input}T00:00:00Z`);
+  return Number.isNaN(ms) || new Date(ms).toISOString().slice(0, 10) !== input ? null : ms / 1000;
+}
