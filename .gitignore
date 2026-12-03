@@ -12,3 +12,8 @@ coverage/
 .DS_Store
 next-env.d.ts
 *.tsbuildinfo
+
+# End-to-end build and reports
+/.next-e2e/
+/test-results/
+/playwright-report/

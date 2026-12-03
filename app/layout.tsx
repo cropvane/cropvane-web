@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Bricolage_Grotesque } from "next/font/google";
+import { Header } from "@/components/Header";
+import { Providers } from "@/components/Providers";
 import messages from "@/messages/en.json";
 import "./globals.css";
 
@@ -31,7 +33,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <p role="status" className="border-b border-line bg-surface px-4 py-2 text-center text-sm text-drought">
           {messages.site.testnetBanner}
         </p>
-        {children}
+        <Providers>
+          <Header />
+          {children}
+        </Providers>
       </body>
     </html>
   );
