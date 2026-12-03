@@ -16,7 +16,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
-    "budget": "node scripts/check-js-budget.mjs"
+    "budget": "node scripts/check-js-budget.mjs",
+    "demo": "playwright test -c playwright.demo.config.ts && node scripts/make-demo-video.mjs"
   },
   "dependencies": {
     "@creit.tech/stellar-wallets-kit": "2.8.0",
