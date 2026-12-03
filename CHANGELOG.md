@@ -4,6 +4,15 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 
 ## [Unreleased]
 
+### Added (M3 web app)
+
+- `/products`, `/products/[id]`, `/policies`, `/pool` and `/admin` from `docs/SCREENS.md`, reading and writing the testnet contracts.
+- Stellar Wallets Kit (Freighter, xBull, Albedo, LOBSTR, Rabet, Hana), loaded on connect; the header shows the address and network.
+- The four transaction stages and a plain-words message for every contract error.
+- `lib/cropvane.ts` (premiums, payouts, product rules, share values), `lib/rpc-chain.ts` (contract calls over RPC), `lib/oracles.ts` (rainfall so far from the oracle adapters).
+- A product catalog (`config/products.json`) with the 2027 seasons of three regions, created on testnet.
+- End-to-end tests with Playwright on a phone and a desktop against an in-memory copy of the contracts; a first-load JavaScript budget check; both in CI.
+
 ### Added (M0 bootstrap)
 
 - `docs/SCREENS.md` with every route, screen and shared rule, each marked with its milestone; `docs/DESIGN.md` with the rain-gauge direction, a contrast-checked palette, type, space and copy rules.
