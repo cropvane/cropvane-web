@@ -26,6 +26,7 @@ describe("contract errors", () => {
   it("explains a declined signature, a network failure and anything else", () => {
     expect(errorMessage(new WalletRejectedError())).toBe(messages.errors.walletRejected);
     expect(errorMessage(new TypeError("Failed to fetch"))).toBe(messages.errors.network);
+    expect(errorMessage(new Error("Account not found: GABC"))).toBe(messages.errors.accountNotFound);
     expect(errorMessage(new Error("odd"))).toBe("Something went wrong: odd");
     expect(errorMessage(new ContractError("pool", 99))).toMatch(/^Something went wrong: pool contract error 99/);
   });
