@@ -18,3 +18,5 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /demo-output/
+# The demo video stays local; it is not published from this repo.
+/docs/demo/
