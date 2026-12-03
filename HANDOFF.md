@@ -6,12 +6,12 @@ Last updated: 2026-12-04 (M4 demo session)
 
 ## Status
 
-M0 and M3 are merged into `main`. M4 adds the demo video on branch `m4-demo`. A person checked Freighter on testnet in Edge (transactions in pull request #2). The second wallet is Wave issue #3.
+M0 and M3 are merged into `main`. M4's demo recording script is merged; the video itself is kept local, not in the repo (owner's decision, 2026-12-04). A person checked Freighter on testnet in Edge (transactions in pull request #2). The second wallet is Wave issue #3.
 Wave issues for this repo are #3 to #10. The threat model lives in cropvane-contracts (`docs/THREAT_MODEL.md`).
 
 ## Done in the last session
 
-- `npm run demo`: a Playwright walk-through with captions against the mock build (`demo/demo.spec.ts`), turned into `docs/demo/cropvane-demo.mp4` by `scripts/make-demo-video.mjs`.
+- `npm run demo`: a Playwright walk-through with captions against the mock build (`demo/demo.spec.ts`), turned into `docs/demo/cropvane-demo.mp4` by `scripts/make-demo-video.mjs`. `docs/demo/` is git-ignored.
 - The lockfile is regenerated with npm 10 (the version CI uses); npm 11 left out optional peer dependencies and `npm ci` failed.
 
 ## In progress
