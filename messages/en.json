@@ -80,5 +80,36 @@
     "walletRejected": "Your wallet did not sign, so nothing was sent.",
     "network": "The network did not answer. Check your connection and try again.",
     "unknown": "Something went wrong: {message}"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "products": "Covers",
+    "policies": "My policies",
+    "pool": "Pool",
+    "admin": "Admin"
+  },
+  "wallet": {
+    "connect": "Connect wallet",
+    "connecting": "Connecting…",
+    "disconnect": "Disconnect",
+    "connected": "Connected to {address} on {network}",
+    "failed": "The wallet did not connect. Try again, or choose another wallet.",
+    "testAccounts": "Test accounts (end-to-end build)",
+    "needed": "Connect your wallet to do this."
+  },
+  "tx": {
+    "preparing": "Preparing the transaction…",
+    "signing": "Waiting for your wallet to sign…",
+    "submitted": "Sent. Waiting for the network to confirm…",
+    "confirmed": "Confirmed.",
+    "failed": "Not done.",
+    "viewTx": "See the transaction"
+  },
+  "common": {
+    "loading": "Loading…",
+    "loadFailed": "Could not load this from the network.",
+    "retry": "Try again",
+    "usdc": "USDC"
   }
 }
