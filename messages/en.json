@@ -35,5 +35,50 @@
     "drought": "Drought line",
     "flood": "Flood line",
     "soFar": "So far"
+  },
+  "errors": {
+    "index": {
+      "1": "The index settings are not valid.",
+      "2": "That address is already an oracle.",
+      "3": "That address is not an oracle.",
+      "4": "The index already has the most oracles it accepts (10).",
+      "5": "Removing this oracle would leave fewer oracles than the quorum needs.",
+      "6": "This account is not a registered oracle.",
+      "7": "The reading's time is in the future.",
+      "8": "The reading is too old to be accepted.",
+      "9": "This oracle has already reported for this season.",
+      "10": "This season's rainfall is already final.",
+      "11": "No upgrade has been proposed.",
+      "12": "The upgrade's waiting period has not passed yet."
+    },
+    "pool": {
+      "1": "Enter an amount above zero, large enough to be worth at least one share.",
+      "2": "The pool is paused, so deposits are closed for now.",
+      "3": "You do not have that many shares.",
+      "4": "Not enough of the pool is free: part of it is reserved for active covers. Try a smaller amount.",
+      "5": "The pool is not connected to the policy contract yet.",
+      "6": "The pool is already connected to a policy contract.",
+      "7": "That is more than the pool has reserved.",
+      "8": "No upgrade has been proposed.",
+      "9": "The upgrade's waiting period has not passed yet.",
+      "10": "The pool has paid out everything it held, so it cannot take new deposits."
+    },
+    "policy": {
+      "1": "A product with this id already exists. Choose another id.",
+      "2": "The product breaks one of the contract's rules. Check the dates, lines and percentages.",
+      "3": "This product does not exist.",
+      "4": "Sales for this cover closed when the season started.",
+      "5": "The amount is too small: the premium or the payout would be zero.",
+      "6": "The pool does not have enough free money to back this cover. Try a smaller amount.",
+      "7": "This policy does not exist.",
+      "8": "The season has not ended yet.",
+      "9": "The season's rainfall is not final yet. The oracles report soon after the season ends.",
+      "10": "This policy is already settled.",
+      "11": "No upgrade has been proposed.",
+      "12": "The upgrade's waiting period has not passed yet."
+    },
+    "walletRejected": "Your wallet did not sign, so nothing was sent.",
+    "network": "The network did not answer. Check your connection and try again.",
+    "unknown": "Something went wrong: {message}"
   }
 }
