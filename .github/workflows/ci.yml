@@ -15,9 +15,21 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# The public testnet deployment (cropvane-contracts deployments/testnet.json);
+# the build reads these and refuses to start without them.
+env:
+  NEXT_PUBLIC_STELLAR_NETWORK: testnet
+  NEXT_PUBLIC_STELLAR_RPC_URL: https://soroban-testnet.stellar.org
+  NEXT_PUBLIC_STELLAR_NETWORK_PASSPHRASE: "Test SDF Network ; September 2015"
+  NEXT_PUBLIC_POLICY_ID: CBC4IS7EFMFIBRDNYMV4BFKQMP4P4NPXYQYL3PVQMALIF7VNCMXOQI7E
+  NEXT_PUBLIC_POOL_ID: CBNITB33NZ3M7YLP5GB44IYEB76YZLCQDV33CEVXUT7AELAMNEVGX76N
+  NEXT_PUBLIC_INDEX_ID: CCTUCYF6ABAMA7JDDLT44F6I27O6PQCKUXSQNDOZ4INUDK7TLZHFORRQ
+  NEXT_PUBLIC_USDC_ID: CDR4YVA35GUPPNST5K2NDIL2GUHR273UTXOFABP4X4SRZCQTBO5NTN5Q
+  NEXT_TELEMETRY_DISABLED: "1"
+
 jobs:
   checks:
-    name: lint, typecheck, test, build
+    name: lint, typecheck, test, build, JavaScript budget
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -32,6 +44,29 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: First-load JavaScript under 200 KB per route
+        run: |
+          npx next start -p 3000 &
+          for attempt in $(seq 1 30); do
+            if curl -sf -o /dev/null localhost:3000; then break; fi
+            sleep 1
+          done
+          npm run budget -- http://localhost:3000
+
+  e2e:
+    name: end-to-end tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
 
   audit:
     name: dependency audit
