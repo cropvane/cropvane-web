@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatAmount, formatBps, formatRainfall, parseAmount } from "@/lib/format";
+import { formatAmount, formatBps, formatDate, formatRainfall, parseAmount } from "@/lib/format";
 
 describe("formatAmount", () => {
   it("shows at least two decimals with the asset code", () => {
@@ -71,5 +71,12 @@ describe("formatBps", () => {
   it("rejects values outside 0 to 10,000", () => {
     expect(() => formatBps(10_001)).toThrow(RangeError);
     expect(() => formatBps(-1)).toThrow(RangeError);
+  });
+});
+
+describe("formatDate", () => {
+  it("shows a Unix time as a UTC calendar date", () => {
+    expect(formatDate(1_803_859_200)).toBe("1 Mar 2027");
+    expect(formatDate(1_803_859_199)).toBe("28 Feb 2027");
   });
 });
