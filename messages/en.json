@@ -176,5 +176,27 @@
     "lowBalance": "Your USDC balance is {balance}.",
     "tooMuch": "You can withdraw at most {amount} now.",
     "balance": "Your USDC balance: {balance}"
+  },
+  "policies": {
+    "title": "My policies",
+    "connect": "Connect your wallet to see your policies.",
+    "empty": "This wallet has no policies yet.",
+    "browse": "See the covers on sale",
+    "policy": "Policy {id}",
+    "covered": "Covered: {amount}. Premium paid: {premium}.",
+    "beforeSeason": "The season starts on {date}.",
+    "inSeason": "The season is under way until {date}.",
+    "awaitingIndex": "The season has ended. The oracles report its rainfall soon.",
+    "final": "Final season rainfall: {rainfall}.",
+    "soFar": "Rainfall so far, from the oracles: {rainfall}.",
+    "notMeasured": "Rainfall is not measured yet.",
+    "due": "Due to you: {amount}. It is paid when the policy is settled.",
+    "noneDue": "The rainfall stayed between the lines, so this cover does not pay.",
+    "settle": "Settle now",
+    "settleHelp": "Anyone can settle; the oracles' keeper does it within the hour anyway.",
+    "settledPaid": "Settled: {amount} paid to your wallet.",
+    "settledNone": "Settled: no payout.",
+    "settleDone": "Settled.",
+    "gaugeLabel": "Rain gauge for policy {id}"
   }
 }
