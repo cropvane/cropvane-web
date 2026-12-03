@@ -64,7 +64,7 @@ function PolicyCard({ row, now, onSettled }: { row: Row; now: number; onSettled:
   let status: string;
   if (policy.settled) status = policy.payout > 0n ? fill(t.settledPaid, { amount: usdc(policy.payout) }) : t.settledNone;
   else if (sale === "onSale") status = fill(t.beforeSeason, { date: formatDate(product.seasonStart) });
-  else if (sale === "inSeason") status = fill(t.inSeason, { date: formatDate(product.seasonEnd) });
+  else if (sale === "inSeason") status = fill(t.inSeason, { date: formatDate(product.seasonEnd - 1) });
   else if (due === null) status = t.awaitingIndex;
   else status = due > 0n ? fill(t.due, { amount: usdc(due) }) : t.noneDue;
 

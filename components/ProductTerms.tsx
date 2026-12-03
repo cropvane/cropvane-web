@@ -8,7 +8,7 @@ export function ProductTerms({ product }: { product: Product }) {
   const t = messages.products;
   return (
     <ul className="flex flex-col gap-1">
-      <li>{fill(t.season, { start: formatDate(product.seasonStart), end: formatDate(product.seasonEnd) })}</li>
+      <li>{fill(t.season, { start: formatDate(product.seasonStart), end: formatDate(product.seasonEnd - 1) })}</li>
       <li>
         {fill(t.drought, {
           payout: formatBps(product.droughtPayoutBps),
