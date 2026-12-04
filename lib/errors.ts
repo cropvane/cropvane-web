@@ -47,3 +47,17 @@ export function errorMessage(error: unknown): string {
   if (/fetch failed|Failed to fetch|NetworkError|ECONNREFUSED|timeout/i.test(text)) return messages.errors.network;
   return messages.errors.unknown.replace("{message}", text);
 }
+
+/**
+ * True when the person closed the wallet picker themselves. Stellar Wallets
+ * Kit rejects `authModal()` with `{ code: -1 }` then; that is a choice, not a
+ * failure, so no error is shown.
+ */
+export function isPickerClosed(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    (error as { code: unknown }).code === -1
+  );
+}

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { ContractError, WalletRejectedError, contractCode, errorMessage } from "@/lib/errors";
+import {
+  ContractError,
+  WalletRejectedError,
+  contractCode,
+  errorMessage,
+  isPickerClosed,
+} from "@/lib/errors";
 import messages from "@/messages/en.json";
 
 describe("contract errors", () => {
@@ -29,5 +35,17 @@ describe("contract errors", () => {
     expect(errorMessage(new Error("Account not found: GABC"))).toBe(messages.errors.accountNotFound);
     expect(errorMessage(new Error("odd"))).toBe("Something went wrong: odd");
     expect(errorMessage(new ContractError("pool", 99))).toMatch(/^Something went wrong: pool contract error 99/);
+  });
+});
+
+describe("wallet picker", () => {
+  it("treats closing the picker as a choice, not a failure", () => {
+    expect(isPickerClosed({ code: -1, message: "The user closed the modal." })).toBe(true);
+  });
+
+  it("still reports real connection failures", () => {
+    expect(isPickerClosed({ code: -3, message: "Wallet is locked" })).toBe(false);
+    expect(isPickerClosed(new Error("network down"))).toBe(false);
+    expect(isPickerClosed(undefined)).toBe(false);
   });
 });
