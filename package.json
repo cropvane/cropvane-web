@@ -2,6 +2,14 @@
   "name": "cropvane-web",
   "version": "0.1.0",
   "description": "CropVane web app for farmers, liquidity providers and product admins.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cropvane/cropvane-web.git"
+  },
+  "homepage": "https://github.com/cropvane/cropvane-web#readme",
+  "bugs": {
+    "url": "https://github.com/cropvane/cropvane-web/issues"
+  },
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
