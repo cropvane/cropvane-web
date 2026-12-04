@@ -20,3 +20,6 @@ next-env.d.ts
 /demo-output/
 # The demo video stays local; it is not published from this repo.
 /docs/demo/
+
+# Vercel project link (vercel link); local only.
+/.vercel/
