@@ -4,6 +4,8 @@ The web app for **CropVane**: parametric crop insurance on Stellar. Farmers choo
 
 > Status: in development on testnet. Not audited. Do not use with real funds.
 
+**Live on testnet: [https://cropvane-web.vercel.app](https://cropvane-web.vercel.app)** (Vercel). Connect Freighter or another Stellar wallet set to Testnet.
+
 ## Demo
 
 `npm run demo` records a one-minute captioned walk-through (a farmer buys a cover and settles a drought season, a provider deposits, the admin page) against the app's in-memory contracts, and writes it to `docs/demo/cropvane-demo.mp4`. It needs ffmpeg. The video is kept out of the repo. The same flows were run on testnet with Freighter: see the transactions in [pull request #2](https://github.com/cropvane/cropvane-web/pull/2).
