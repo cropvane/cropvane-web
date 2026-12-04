@@ -38,6 +38,14 @@ npm run dev                  # http://localhost:3000
 
 The contract ids in `.env.example` are the testnet deployment from cropvane-contracts. To try a cover, fund a testnet account with XLM, add a trustline to the test USDC (`USDC:GCIPMBP7MQBGNQF24YYE6454XIBY7LJEWM3UGSD2R5LPJNXLIUART5TR`) and ask a maintainer for test USDC in an issue.
 
+### Test mode
+
+`lib/mock-chain.ts` is an in-memory copy of the contracts' rules with test wallet accounts. It exists for the end-to-end tests and the demo recording, and it is loaded only when `NEXT_PUBLIC_CROPVANE_MOCK=1` is set at build time; otherwise the app talks to the testnet contracts through `lib/rpc-chain.ts` and never loads it (`lib/chain-context.tsx`).
+
+### Rainfall from the oracle adapters
+
+The policy page reads each season's rainfall so far from the oracle adapters (`NEXT_PUBLIC_ORACLE_URLS`) in the browser. Each adapter must list this app's origin in its `CORS_ORIGINS` setting (for local development, `http://localhost:3000`).
+
 ## Checks
 
 ```bash
