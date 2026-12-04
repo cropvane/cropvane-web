@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { Signer } from "./chain";
 import { appConfig } from "./config";
+import { isPickerClosed } from "./errors";
 
 /**
  * The connected wallet (docs/SCREENS.md, "Wallet"). Real builds use Stellar
@@ -120,8 +121,8 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       const kit = await loadKit();
       const { address } = await kit.authModal();
       remember({ walletId: kit.selectedModule.productId, address });
-    } catch {
-      setFailed(true);
+    } catch (error) {
+      if (!isPickerClosed(error)) setFailed(true);
     } finally {
       setConnecting(false);
     }
