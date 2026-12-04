@@ -20,11 +20,10 @@ Wave issues for this repo are #3 to #10. The threat model lives in cropvane-cont
 
 ## Next step
 
-Review contributors' pull requests for the Wave issues. Hosting for the app is still open (below); once it is hosted, put the URL in the README.
+Review contributors' pull requests for the Wave issues. The app is hosted on Vercel at https://cropvane-web.vercel.app (project `cropvane-web`, owner OTimileyin). It is not linked to GitHub, so `main` is not deployed automatically: after merging, run `npx vercel deploy --prod` from a checkout linked with `npx vercel link`, or connect the repo in the Vercel dashboard. Settings are the `NEXT_PUBLIC_*` values from `.env.example`, set for Production and Preview.
 
 ## Open questions
 
-- Hosting for the web app (Vercel, Netlify or Cloudflare Pages).
 - How testers get test USDC (an issue template, or a faucet page that the admin key backs). Until then a maintainer mints it with the admin key.
 
 ## Things that will bite you
