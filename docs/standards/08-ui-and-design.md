@@ -26,7 +26,7 @@ Mobile apps (Expo) cannot use these web libraries directly. Use React Native's o
 
 ## Design process for each front end
 
-1. **Direction (M0 of the web or app repo):** write `docs/DESIGN.md` with the subject, the audience, the one job of the main screen, a palette of four to six named colours (with dark-mode values), two typefaces at most, a type scale, spacing and radius tokens, and three reference images or sites that fit the subject. Agents with the design skills in `09-agent-skills.md` installed should use them here.
+1. **Direction (M0 of the web or app repo):** write `docs/DESIGN.md` with the subject, the audience, the one job of the main screen, a palette of four to six named colours (with dark-mode values), two typefaces at most, a type scale, spacing and radius tokens, and three reference images or sites that fit the subject.
 2. **Tokens:** put the palette, type and spacing into `tailwind.config` and CSS variables, so every component uses tokens and none uses literal colours.
 3. **Screens:** build the screens listed in the repo's `docs/SCREENS.md` with real content from the PRD, never lorem ipsum.
 4. **Review:** before a front-end milestone closes, run a design critique and an accessibility audit (the `impeccable` critique and audit commands, or the checklist above by hand), take screenshots at 400 px and 1280 px in light and dark mode with Playwright, and attach them to the pull request.
