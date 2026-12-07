@@ -47,7 +47,7 @@ export default function HomePage() {
       </section>
 
       <footer className="flex flex-col gap-2 border-t border-line pt-6 text-sm text-soil-muted">
-        <p className="font-bold text-soil">{home.buildTitle}</p>
+        <p className="text-soil">{home.buildTitle}</p>
         <p>
           {home.buildBody}{" "}
           <a className="text-rain underline underline-offset-4" href="https://github.com/cropvane">

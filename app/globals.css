@@ -51,6 +51,15 @@
   --radius-card: 10px;
 }
 
+html {
+  accent-color: var(--rain);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--rain) 30%, transparent);
+  color: var(--soil);
+}
+
 body {
   background: var(--field);
   color: var(--soil);
