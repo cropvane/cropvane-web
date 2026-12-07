@@ -133,7 +133,7 @@ export default function BuyPage() {
             </dl>
           ) : null}
 
-          <p className="max-w-[70ch] border-l-4 border-drought pl-4">{messages.home.basisRisk}</p>
+          <p className="max-w-[70ch] rounded-[10px] border border-drought/40 bg-drought/10 px-5 py-4">{messages.home.basisRisk}</p>
 
           {balance !== null ? <p>{fill(t.balance, { balance: usdc(balance) })}</p> : null}
           {problem ? <p className="text-danger">{t.problems[problem]}</p> : null}
