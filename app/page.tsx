@@ -21,10 +21,10 @@ export default function HomePage() {
         <h2 id="how" className="text-3xl font-bold">
           {home.howTitle}
         </h2>
-        <ol className="grid gap-4 md:grid-cols-3">
+        <ol className="grid gap-8 md:grid-cols-3 md:gap-10">
           {home.steps.map((step, index) => (
-            <li key={step.title} className="flex flex-col gap-2 rounded-[10px] border border-line bg-surface p-5">
-              <span className="font-display text-2xl font-bold text-rain" aria-hidden="true">
+            <li key={step.title} className="flex flex-col gap-2 border-t border-line pt-4">
+              <span className="font-display text-2xl font-bold tabular-nums text-rain" aria-hidden="true">
                 {index + 1}
               </span>
               <h3 className="text-xl font-bold">{step.title}</h3>
