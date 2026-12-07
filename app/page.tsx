@@ -32,7 +32,7 @@ export default function HomePage() {
             </li>
           ))}
         </ol>
-        <p className="max-w-[70ch] border-l-4 border-drought pl-4">{home.basisRisk}</p>
+        <p className="max-w-[70ch] rounded-[10px] border border-drought/40 bg-drought/10 px-5 py-4">{home.basisRisk}</p>
       </section>
 
       <section aria-labelledby="pool" className="flex max-w-[70ch] flex-col gap-3">
