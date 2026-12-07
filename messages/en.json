@@ -27,6 +27,7 @@
     "basisRisk": "A cover pays from the rainfall measured for your area, not from what happens on your own field. Your crop can suffer without the rain crossing a line, and then the cover does not pay.",
     "lpTitle": "Fund the pool",
     "lpBody": "Liquidity providers deposit USDC into the pool that backs every cover. Premiums add to the pool; payouts are taken from it. Deposits not reserved for active covers can be withdrawn at any time.",
+    "lpLink": "Open the pool",
     "buildTitle": "Built in the open",
     "buildBody": "Contracts, the oracle service and this app are open source.",
     "buildLink": "See the code on GitHub"

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { RainGauge } from "@/components/RainGauge";
 import messages from "@/messages/en.json";
 
@@ -40,6 +41,9 @@ export default function HomePage() {
           {home.lpTitle}
         </h2>
         <p>{home.lpBody}</p>
+        <Link className="self-start text-rain underline underline-offset-4 hover:decoration-2" href="/pool">
+          {home.lpLink}
+        </Link>
       </section>
 
       <footer className="flex flex-col gap-2 border-t border-line pt-6 text-sm text-soil-muted">
