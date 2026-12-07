@@ -8,7 +8,6 @@ export default function HomePage() {
     <main className="mx-auto flex max-w-5xl flex-col gap-16 px-4 py-12 sm:px-6 sm:py-16">
       <section className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
         <div className="flex flex-col gap-5">
-          <p className="font-display text-lg font-bold text-rain">{messages.site.name}</p>
           <h1 className="text-4xl font-bold sm:text-5xl">{home.title}</h1>
           <p className="max-w-[62ch] text-lg">{home.lead}</p>
         </div>
