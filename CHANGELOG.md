@@ -4,6 +4,10 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 
 ## [Unreleased]
 
+### Changed (home page)
+
+- The home page opens on a farm illustration and a rainfall slider that shows what the example cover pays.
+
 ### Added (M3 web app)
 
 - `/products`, `/products/[id]`, `/policies`, `/pool` and `/admin` from `docs/SCREENS.md`, reading and writing the testnet contracts.

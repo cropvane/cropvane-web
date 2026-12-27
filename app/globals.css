@@ -88,3 +88,53 @@ h3 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Home hero: the sky over the farm. The weather follows the rain slider. */
+.sky {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--rain) 26%, var(--field)), var(--field) 80%);
+}
+
+.farm {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 34vw, 420px);
+  margin-top: -3rem;
+}
+@media (min-width: 48rem) {
+  .farm { margin-top: -17rem; }
+}
+.farm * { transition: fill 0.4s, stroke 0.4s, opacity 0.4s; }
+.farm-sun { fill: var(--drought); opacity: 0.35; }
+.farm-cloud { fill: var(--surface); }
+.farm-far { fill: color-mix(in srgb, var(--rain) 35%, var(--field)); }
+.farm-mid { fill: color-mix(in srgb, var(--crop) 55%, var(--field)); }
+.farm-near { fill: color-mix(in srgb, var(--crop) 80%, var(--soil)); }
+.farm-wall { fill: var(--surface); }
+.farm-roof { fill: var(--drought); }
+.farm-door { fill: var(--soil-muted); }
+.farm-crop { stroke: color-mix(in srgb, var(--crop) 70%, var(--surface)); stroke-width: 4; stroke-linecap: round; fill: none; }
+.farm-water { fill: var(--rain); opacity: 0; }
+.farm-rain { stroke: var(--rain); stroke-width: 2.5; stroke-linecap: round; }
+.farm-rain line { animation: fall 0.9s linear infinite; }
+
+.farm[data-weather="drought"] .farm-sun { opacity: 1; }
+.farm[data-weather="drought"] .farm-mid { fill: color-mix(in srgb, var(--drought) 55%, var(--field)); }
+.farm[data-weather="drought"] .farm-near { fill: color-mix(in srgb, var(--drought) 75%, var(--soil)); }
+.farm[data-weather="drought"] .farm-crop { stroke: color-mix(in srgb, var(--drought) 60%, var(--surface)); }
+.farm[data-weather="flood"] .farm-sun { opacity: 0; }
+.farm[data-weather="flood"] .farm-cloud { fill: var(--flood); }
+.farm[data-weather="flood"] .farm-water { opacity: 0.8; }
+
+@keyframes fall {
+  from { transform: translateY(-20px); }
+  to { transform: translateY(100px); }
+}
+
+/* At night the nearest ground is the darkest layer, not the lightest. */
+@media (prefers-color-scheme: dark) {
+  .farm-mid { fill: color-mix(in srgb, var(--crop) 38%, var(--field)); }
+  .farm-near { fill: color-mix(in srgb, var(--crop) 24%, var(--field)); }
+  .farm[data-weather="drought"] .farm-mid { fill: color-mix(in srgb, var(--drought) 38%, var(--field)); }
+  .farm[data-weather="drought"] .farm-near { fill: color-mix(in srgb, var(--drought) 24%, var(--field)); }
+  .farm-wall { fill: var(--line); }
+}

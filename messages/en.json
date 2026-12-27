@@ -7,7 +7,6 @@
   "home": {
     "title": "Rain cover that pays when the season fails",
     "lead": "Choose a cover for your area before the season starts. If the season's rainfall falls below the drought line or rises above the flood line, your payout is sent to your wallet automatically. No claim to file, no visit to wait for.",
-    "gaugeCaption": "Example cover: Machakos long rains 2026. Pays 50% of your cover if season rainfall is under 300 mm, and 30% if it is over 900 mm. The gauge shows 412 mm so far.",
     "gaugeLabel": "Example rain gauge for Machakos long rains 2026",
     "howTitle": "How a cover works",
     "steps": [
@@ -30,7 +29,15 @@
     "lpLink": "Open the pool",
     "buildTitle": "Built in the open",
     "buildBody": "Contracts, the oracle service and this app are open source.",
-    "buildLink": "See the code on GitHub"
+    "buildLink": "See the code on GitHub",
+    "cta": "Choose your cover",
+    "tryTitle": "Move the rain. See the payout.",
+    "rainLabel": "Season rainfall",
+    "paysLabel": "A 100 USDC cover pays",
+    "verdictNone": "The rain stayed between the two lines, so nothing is paid.",
+    "verdictDrought": "Under the drought line: the payout is sent to your wallet.",
+    "verdictFlood": "Over the flood line: the payout is sent to your wallet.",
+    "exampleNote": "Example cover: Machakos long rains 2026."
   },
   "gauge": {
     "drought": "Drought line",
