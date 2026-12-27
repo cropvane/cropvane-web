@@ -14,22 +14,22 @@ The **rain gauge**: a vertical measure filled to the season's rainfall so far, w
 
 ## Palette
 
-Earth and sky, not the usual fintech blue or the cream-and-terracotta look. Every colour is a token with a dark-theme value.
+One dark theme: a near-black field, one warm glow, lit cards. Every colour is a token in `app/globals.css`.
 
-| Token | Light | Dark | Use |
-| --- | --- | --- | --- |
-| `--soil` | `#2b2118` | `#f1ebe3` | Text |
-| `--soil-muted` | `#6a5c4f` | `#b3a698` | Secondary text |
-| `--field` | `#f6f4ef` | `#17130f` | Page background |
-| `--surface` | `#ffffff` | `#221c16` | Cards, inputs |
-| `--line` | `#ddd5c9` | `#3a3128` | Borders, gauge scale |
-| `--rain` | `#1f6f8b` | `#5cb8d6` | Primary actions, the gauge fill, links |
-| `--crop` | `#3f7d3a` | `#7fc27a` | Positive states: covered, paid, confirmed |
-| `--drought` | `#a05819` | `#e3a25e` | Drought trigger line, warnings |
-| `--flood` | `#3d4fa8` | `#8f9df0` | Flood trigger line |
-| `--danger` | `#a8322d` | `#f08a84` | Errors, failed transactions |
+| Token | Value | Use |
+| --- | --- | --- |
+| `--soil` | `#f5f3f0` | Text |
+| `--soil-muted` | `#a7a5ab` | Secondary text |
+| `--field` | `#070a11` | Page background |
+| `--surface` | `#101218` | Cards, inputs |
+| `--line` | `#262a35` | Borders, gauge scale |
+| `--rain` | `#ff8a3d` | Primary actions, the gauge fill, links, the glow |
+| `--crop` | `#7fc27a` | Positive states: covered, paid, confirmed |
+| `--drought` | `#f2b84b` | Drought trigger line, warnings |
+| `--flood` | `#8f9df0` | Flood trigger line |
+| `--danger` | `#f08a84` | Errors, failed transactions |
 
-Every text colour meets WCAG AA (4.5:1) on both `--field` and `--surface` in both themes; the lowest pair is `--crop` on `--field` in light mode at 4.54:1. Ratios were calculated, not estimated, at M0.
+The home page adds an arc and a farm scene that take the season's colour (orange, gold in drought, blue in flood). Every text colour meets WCAG AA on `--field` and `--surface`; the lowest calculated ratio is 7.35:1.
 
 ## Type
 
@@ -45,8 +45,8 @@ Scale (rem): 0.875 caption, 1 body, 1.25 lead, 1.5 h3, 2 h2, 2.75 h1. Line heigh
 ## Space, shape, motion
 
 - Spacing scale (rem): 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4.
-- Radius: 6 px on inputs and buttons, 10 px on cards; no pill shapes, no nested cards.
-- Shadows: none on cards (borders only); one soft shadow on menus and dialogs.
+- Radius: 6 px on inputs, 14 px on home buttons, 20 px on home panels; the home badge is the one pill.
+- Shadows: soft coloured glow on home panels and primary buttons; borders only elsewhere.
 - Motion: the gauge fills once when a policy comes into view (400 ms, Anime.js, skipped under `prefers-reduced-motion`); transaction states change without animation. No effects library on transaction screens.
 
 ## References

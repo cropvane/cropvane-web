@@ -10,8 +10,8 @@ export function FarmScene({ mmX10 }: { mmX10: number }) {
   const drops = Math.round(wet * 90);
 
   return (
-    <svg className="farm" data-weather={weather} viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <circle className="farm-sun" cx="610" cy="120" r="52" />
+    <svg className="farm" data-weather={weather} viewBox="0 40 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle className="farm-sun" cx="930" cy="120" r="52" />
       <g className="farm-cloud" style={{ opacity: 0.25 + wet * 0.75 }}>
         <path d="M120 120c0-30 30-48 58-38 10-34 66-42 86-8 30-10 62 10 58 40 30 0 34 38 4 40H136c-32-2-42-32-16-34Z" />
         <path d="M560 80c0-22 22-36 44-28 8-26 50-32 66-6 24-8 48 8 44 30 22 0 26 30 2 30H574c-24-2-32-24-14-26Z" />

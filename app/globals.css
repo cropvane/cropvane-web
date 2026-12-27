@@ -2,35 +2,18 @@
 
 /* Tokens from docs/DESIGN.md. Components use these, never literal colours. */
 :root {
-  --soil: #2b2118;
-  --soil-muted: #6a5c4f;
-  --field: #f6f4ef;
-  --surface: #ffffff;
-  --line: #ddd5c9;
-  --rain: #1f6f8b;
-  --on-rain: #ffffff;
-  --crop: #3f7d3a;
-  --drought: #a05819;
-  --flood: #3d4fa8;
-  --danger: #a8322d;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --soil: #f1ebe3;
-    --soil-muted: #b3a698;
-    --field: #17130f;
-    --surface: #221c16;
-    --line: #3a3128;
-    --rain: #5cb8d6;
-    --on-rain: #17130f;
-    --crop: #7fc27a;
-    --drought: #e3a25e;
-    --flood: #8f9df0;
-    --danger: #f08a84;
-    color-scheme: dark;
-  }
+  --soil: #f5f3f0;
+  --soil-muted: #a7a5ab;
+  --field: #070a11;
+  --surface: #101218;
+  --line: #262a35;
+  --rain: #ff8a3d;
+  --on-rain: #1a0c02;
+  --crop: #7fc27a;
+  --drought: #f2b84b;
+  --flood: #8f9df0;
+  --danger: #f08a84;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -89,52 +72,68 @@ h3 {
   }
 }
 
-/* Home hero: the sky over the farm. The weather follows the rain slider. */
-.sky {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--rain) 26%, var(--field)), var(--field) 80%);
+/* Home page: a near-black field, one warm glow, lit cards. */
+.hero { --glow: var(--rain); }
+.hero[data-weather="drought"] { --glow: var(--drought); }
+.hero[data-weather="flood"] { --glow: var(--flood); }
+
+.badge { border: 1px solid var(--line); border-radius: 999px; background: var(--surface); padding: 4px 16px 4px 4px; font-size: 0.875rem; }
+.badge span { display: inline-block; margin-right: 8px; border-radius: 999px; background: var(--rain); color: var(--on-rain); padding: 2px 12px; font-weight: 700; }
+
+.btn { display: inline-flex; min-height: 3rem; align-items: center; border-radius: 14px; padding: 0 1.5rem; font-weight: 700; }
+.btn-glow { background: radial-gradient(120% 140% at 50% 100%, #ffb27a, var(--rain) 70%); color: var(--on-rain); box-shadow: 0 0 28px color-mix(in srgb, var(--rain) 45%, transparent); }
+.btn-quiet { border: 1px solid var(--line); background: var(--surface); }
+.btn:hover { filter: brightness(1.12); }
+
+.arc {
+  width: min(900px, 130vw);
+  aspect-ratio: 2 / 1;
+  margin: 2.5rem 50% -17rem;
+  translate: -50%;
+  border-radius: 999px 999px 0 0;
+  border-top: 2px solid #fff4e8;
+  /* The ring: the circle's radius sits at 70.7% of the gradient ray. */
+  background: radial-gradient(circle at 50% 100%, transparent 50%, color-mix(in srgb, var(--glow) 30%, transparent) 55%, var(--glow) 66%, color-mix(in srgb, var(--glow) 45%, #fff) 70.7%);
+  box-shadow: 0 -18px 70px color-mix(in srgb, var(--glow) 45%, transparent);
+  mask-image: linear-gradient(#000 30%, transparent 85%);
+  transition: box-shadow 0.4s;
 }
 
-.farm {
-  display: block;
-  width: 100%;
-  height: clamp(220px, 34vw, 420px);
-  margin-top: -3rem;
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: inset 0 -30px 50px -30px color-mix(in srgb, var(--rain) 30%, transparent);
 }
-@media (min-width: 48rem) {
-  .farm { margin-top: -17rem; }
-}
+.hero .panel { position: relative; box-shadow: 0 0 80px color-mix(in srgb, var(--glow) 22%, transparent); }
+
+.step-number { display: grid; height: 3rem; width: 3rem; place-items: center; border-radius: 999px; background: var(--rain); color: var(--on-rain); font-weight: 700; box-shadow: 0 0 24px color-mix(in srgb, var(--rain) 50%, transparent); }
+
+/* The farm under the season's sky, inside the panel. */
+.farm { display: block; width: 100%; height: clamp(180px, 26vw, 300px); }
 .farm * { transition: fill 0.4s, stroke 0.4s, opacity 0.4s; }
-.farm-sun { fill: var(--drought); opacity: 0.35; }
-.farm-cloud { fill: var(--surface); }
-.farm-far { fill: color-mix(in srgb, var(--rain) 35%, var(--field)); }
-.farm-mid { fill: color-mix(in srgb, var(--crop) 55%, var(--field)); }
-.farm-near { fill: color-mix(in srgb, var(--crop) 80%, var(--soil)); }
-.farm-wall { fill: var(--surface); }
-.farm-roof { fill: var(--drought); }
-.farm-door { fill: var(--soil-muted); }
-.farm-crop { stroke: color-mix(in srgb, var(--crop) 70%, var(--surface)); stroke-width: 4; stroke-linecap: round; fill: none; }
-.farm-water { fill: var(--rain); opacity: 0; }
-.farm-rain { stroke: var(--rain); stroke-width: 2.5; stroke-linecap: round; }
+.farm-sun { fill: #f2b84b; opacity: 0.45; }
+.farm-cloud { fill: #2a3140; }
+.farm-far { fill: #1c2c3a; }
+.farm-mid { fill: color-mix(in srgb, var(--crop) 34%, var(--field)); }
+.farm-near { fill: color-mix(in srgb, var(--crop) 20%, var(--field)); }
+.farm-wall { fill: #3a3432; }
+.farm-roof { fill: var(--rain); }
+.farm-door { fill: #ffd9a8; }
+.farm-crop { stroke: var(--crop); stroke-width: 4; stroke-linecap: round; fill: none; }
+.farm-water { fill: var(--flood); opacity: 0; }
+.farm-rain { stroke: #7cc4e0; stroke-width: 2.5; stroke-linecap: round; }
 .farm-rain line { animation: fall 0.9s linear infinite; }
 
 .farm[data-weather="drought"] .farm-sun { opacity: 1; }
-.farm[data-weather="drought"] .farm-mid { fill: color-mix(in srgb, var(--drought) 55%, var(--field)); }
-.farm[data-weather="drought"] .farm-near { fill: color-mix(in srgb, var(--drought) 75%, var(--soil)); }
-.farm[data-weather="drought"] .farm-crop { stroke: color-mix(in srgb, var(--drought) 60%, var(--surface)); }
+.farm[data-weather="drought"] .farm-mid { fill: color-mix(in srgb, var(--drought) 34%, var(--field)); }
+.farm[data-weather="drought"] .farm-near { fill: color-mix(in srgb, var(--drought) 20%, var(--field)); }
+.farm[data-weather="drought"] .farm-crop { stroke: var(--drought); }
 .farm[data-weather="flood"] .farm-sun { opacity: 0; }
-.farm[data-weather="flood"] .farm-cloud { fill: var(--flood); }
-.farm[data-weather="flood"] .farm-water { opacity: 0.8; }
+.farm[data-weather="flood"] .farm-cloud { fill: #4a569c; }
+.farm[data-weather="flood"] .farm-water { opacity: 0.75; }
 
 @keyframes fall {
   from { transform: translateY(-20px); }
   to { transform: translateY(100px); }
-}
-
-/* At night the nearest ground is the darkest layer, not the lightest. */
-@media (prefers-color-scheme: dark) {
-  .farm-mid { fill: color-mix(in srgb, var(--crop) 38%, var(--field)); }
-  .farm-near { fill: color-mix(in srgb, var(--crop) 24%, var(--field)); }
-  .farm[data-weather="drought"] .farm-mid { fill: color-mix(in srgb, var(--drought) 38%, var(--field)); }
-  .farm[data-weather="drought"] .farm-near { fill: color-mix(in srgb, var(--drought) 24%, var(--field)); }
-  .farm-wall { fill: var(--line); }
 }
