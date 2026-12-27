@@ -7,6 +7,7 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 ### Changed (home page)
 
 - The home page opens on a farm illustration and a rainfall slider that shows what the example cover pays.
+- A single dark theme with an orange glow; the home page adds a glowing arc and lit cards.
 
 ### Added (M3 web app)
 

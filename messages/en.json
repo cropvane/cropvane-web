@@ -37,7 +37,9 @@
     "verdictNone": "The rain stayed between the two lines, so nothing is paid.",
     "verdictDrought": "Under the drought line: the payout is sent to your wallet.",
     "verdictFlood": "Over the flood line: the payout is sent to your wallet.",
-    "exampleNote": "Example cover: Machakos long rains 2026."
+    "exampleNote": "Example cover: Machakos long rains 2026.",
+    "badge": "On Stellar",
+    "badgeText": "Payouts settle from measured rain"
   },
   "gauge": {
     "drought": "Drought line",

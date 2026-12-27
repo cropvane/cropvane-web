@@ -23,32 +23,34 @@ export function RainExplorer({ rain, onRain }: { rain: number; onRain: (mmX10: n
   const tone = pays === 0n ? "text-crop" : dry ? "text-drought" : "text-flood";
 
   return (
-    <div className="rounded-[10px] border border-line bg-surface p-5 sm:p-6">
-      <p className="font-display text-xl font-bold">{home.tryTitle}</p>
-      <div className="mx-auto mt-2 w-56 translate-x-4">
+    <div className="grid items-center gap-6 p-5 text-left sm:p-8 md:grid-cols-[1fr_1.4fr]">
+      <div className="mx-auto w-full max-w-[280px]">
         <RainGauge droughtMmX10={3000} floodMmX10={9000} rainfallMmX10={rain} label={home.gaugeLabel} />
       </div>
-      <label htmlFor="rain" className="mt-4 flex items-baseline justify-between gap-3">
-        <span>{home.rainLabel}</span>
-        <span className="text-2xl font-bold tabular-nums text-rain">{formatRainfall(rain)}</span>
-      </label>
-      <input
-        id="rain"
-        type="range"
-        min={0}
-        max={12000}
-        step={10}
-        value={rain}
-        onChange={(event) => onRain(Number(event.target.value))}
-        aria-valuetext={formatRainfall(rain)}
-        className="h-11 w-full cursor-pointer"
-      />
-      <div aria-live="polite" className="mt-2 border-t border-line pt-4">
-        <p className="text-soil-muted">{home.paysLabel}</p>
-        <p className={`font-display text-5xl font-bold tabular-nums ${tone}`}>{String(pays)} USDC</p>
-        <p className={tone}>{verdict}</p>
+      <div>
+        <p className="font-display text-2xl font-bold">{home.tryTitle}</p>
+        <label htmlFor="rain" className="mt-4 flex items-baseline justify-between gap-3">
+          <span>{home.rainLabel}</span>
+          <span className="text-2xl font-bold tabular-nums">{formatRainfall(rain)}</span>
+        </label>
+        <input
+          id="rain"
+          type="range"
+          min={0}
+          max={12000}
+          step={10}
+          value={rain}
+          onChange={(event) => onRain(Number(event.target.value))}
+          aria-valuetext={formatRainfall(rain)}
+          className="h-11 w-full cursor-pointer"
+        />
+        <div aria-live="polite" className="mt-3 border-t border-line pt-4">
+          <p className="text-soil-muted">{home.paysLabel}</p>
+          <p className={`font-display text-6xl font-bold tabular-nums ${tone}`}>{String(pays)} USDC</p>
+          <p className={tone}>{verdict}</p>
+        </div>
+        <p className="mt-3 text-sm text-soil-muted">{home.exampleNote}</p>
       </div>
-      <p className="mt-3 text-sm text-soil-muted">{home.exampleNote}</p>
     </div>
   );
 }
